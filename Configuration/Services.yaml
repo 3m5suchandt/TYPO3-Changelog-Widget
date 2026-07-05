@@ -1,0 +1,19 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Dmf\ChangelogWidget\:
+    resource: '../Classes/*'
+
+  Dmf\ChangelogWidget\Widget\ChangelogWidget:
+    tags:
+      - name: dashboard.widget
+        identifier: 'changelogWidget'
+        groupNames: 'general'
+        title: 'LLL:EXT:changelog_widget/Resources/Private/Language/locallang.xlf:widget.changelog.title'
+        description: 'LLL:EXT:changelog_widget/Resources/Private/Language/locallang.xlf:widget.changelog.description'
+        iconIdentifier: 'changelog-widget'
+        height: 'large'
+        width: 'medium'

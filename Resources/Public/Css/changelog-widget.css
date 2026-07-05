@@ -1,0 +1,141 @@
+/*
+ * No own max-height/overflow here on purpose: the surrounding core dashboard
+ * layout (.widget-content-main) is already the scroll container and is sized
+ * to the widget's configured height (see Services.yaml "height" attribute).
+ * Adding a second, shorter scrollbox here would leave empty space below it.
+ */
+.changelog-widget-content {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.changelog-widget-content h1,
+.changelog-widget-content h2,
+.changelog-widget-content h3,
+.changelog-widget-content h4 {
+    margin-top: 1.2em;
+    margin-bottom: 0.4em;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.changelog-widget-content h1:first-child,
+.changelog-widget-content h2:first-child,
+.changelog-widget-content h3:first-child {
+    margin-top: 0;
+}
+
+.changelog-widget-content h1 {
+    font-size: 1.3em;
+    border-bottom: 1px solid var(--typo3-component-border-color, #ccc);
+    padding-bottom: 0.3em;
+}
+
+.changelog-widget-content h2 {
+    font-size: 1.15em;
+    border-bottom: 1px solid var(--typo3-component-border-color, #eee);
+    padding-bottom: 0.25em;
+}
+
+.changelog-widget-content h3 {
+    font-size: 1.05em;
+}
+
+.changelog-widget-content p {
+    margin: 0.5em 0;
+}
+
+.changelog-widget-content ul,
+.changelog-widget-content ol {
+    margin: 0.4em 0 0.8em 1.4em;
+    padding: 0;
+}
+
+.changelog-widget-content li {
+    margin: 0.2em 0;
+}
+
+.changelog-widget-content li > input[type="checkbox"] {
+    margin-right: 0.4em;
+}
+
+.changelog-widget-content code {
+    background-color: var(--typo3-component-bg, rgba(0, 0, 0, 0.06));
+    border-radius: 3px;
+    padding: 0.1em 0.35em;
+    font-size: 0.9em;
+}
+
+.changelog-widget-content mark {
+    /*
+     * `color: inherit` on a fixed light-yellow background looks fine in light
+     * mode but is nearly unreadable in dark mode, where the inherited text
+     * color is light. light-dark() picks the pair matching the backend's
+     * active color-scheme (TYPO3 sets `color-scheme` via the
+     * [data-color-scheme] attribute), so both text and background stay
+     * legible in both themes.
+     * https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark
+     */
+    background-color: light-dark(#fff3a3, #6b5900);
+    color: light-dark(#1a1a1a, #fdf6e3);
+    border-radius: 2px;
+    padding: 0 0.2em;
+}
+
+.changelog-widget-content kbd {
+    background-color: var(--typo3-component-bg, #f3f3f3);
+    border: 1px solid var(--typo3-component-border-color, #ccc);
+    border-bottom-width: 2px;
+    border-radius: 3px;
+    padding: 0.05em 0.4em;
+    font-family: monospace;
+    font-size: 0.85em;
+}
+
+.changelog-widget-content pre {
+    background-color: var(--typo3-component-bg, rgba(0, 0, 0, 0.06));
+    border-radius: 4px;
+    padding: 0.6em 0.8em;
+    overflow-x: auto;
+}
+
+.changelog-widget-content pre code {
+    background: none;
+    padding: 0;
+}
+
+.changelog-widget-content blockquote {
+    margin: 0.6em 0;
+    padding: 0.2em 0.8em;
+    border-left: 3px solid var(--typo3-component-border-color, #ccc);
+    color: var(--typo3-text-color-secondary, #666);
+}
+
+.changelog-widget-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.6em 0;
+    font-size: 0.95em;
+}
+
+.changelog-widget-content th,
+.changelog-widget-content td {
+    border: 1px solid var(--typo3-component-border-color, #ddd);
+    padding: 0.3em 0.6em;
+    text-align: left;
+}
+
+.changelog-widget-content th {
+    background-color: var(--typo3-component-bg, rgba(0, 0, 0, 0.04));
+    font-weight: 600;
+}
+
+.changelog-widget-content hr {
+    border: none;
+    border-top: 1px solid var(--typo3-component-border-color, #ddd);
+    margin: 1em 0;
+}
+
+.changelog-widget-content a {
+    text-decoration: underline;
+}

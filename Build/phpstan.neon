@@ -1,0 +1,7 @@
+parameters:
+    level: 6
+    paths:
+        - %currentWorkingDirectory%/Classes
+    excludePaths:
+        - %currentWorkingDirectory%/Tests/*
+    treatPhpDocTypesAsCertain: false

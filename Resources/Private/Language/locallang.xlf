@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.0">
+    <file source-language="en" datatype="plaintext" original="messages" date="2026-07-05T00:00:00Z" product-name="changelog_widget">
+        <header/>
+        <body>
+            <trans-unit id="widget.changelog.title" resname="widget.changelog.title">
+                <source>Changelog</source>
+            </trans-unit>
+            <trans-unit id="widget.changelog.description" resname="widget.changelog.description">
+                <source>Shows the latest changelog entries from a configurable Markdown file.</source>
+            </trans-unit>
+            <trans-unit id="widget.changelog.error.title" resname="widget.changelog.error.title">
+                <source>Changelog could not be loaded</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

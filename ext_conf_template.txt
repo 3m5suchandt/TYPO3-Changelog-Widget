@@ -1,0 +1,2 @@
+# cat=basic//10; type=string; label=Pfad zur Changelog-Markdown-Datei (EXT:-Syntax oder absoluter Dateipfad)
+changelogFilePath = EXT:changelog_widget/Resources/Private/Changelog/CHANGELOG.md
