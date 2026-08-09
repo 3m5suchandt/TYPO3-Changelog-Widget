@@ -1,0 +1,71 @@
+.announcement-widget-content code {
+    background-color: var(--typo3-component-bg, rgba(0, 0, 0, 0.06));
+    border-radius: 3px;
+    padding: 0.1em 0.35em;
+    font-size: 0.9em;
+}
+
+.announcement-widget-content mark {
+    background-color: light-dark(#fff3a3, #6b5900);
+    color: light-dark(#1a1a1a, #fdf6e3);
+    border-radius: 2px;
+    padding: 0 0.2em;
+}
+
+.announcement-widget-content kbd {
+    background-color: var(--typo3-component-bg, #f3f3f3);
+    border: 1px solid var(--typo3-component-border-color, #ccc);
+    border-bottom-width: 2px;
+    border-radius: 3px;
+    padding: 0.05em 0.4em;
+    font-family: monospace;
+    font-size: 0.85em;
+}
+
+.announcement-widget-content pre {
+    background-color: var(--typo3-component-bg, rgba(0, 0, 0, 0.06));
+    border-radius: 4px;
+    padding: 0.6em 0.8em;
+    overflow-x: auto;
+}
+
+.announcement-widget-content pre code {
+    background: none;
+    padding: 0;
+}
+
+.announcement-widget-content blockquote {
+    margin: 0.6em 0;
+    padding: 0.2em 0.8em;
+    border-left: 3px solid var(--typo3-component-border-color, #ccc);
+    color: var(--typo3-text-color-secondary, #666);
+}
+
+.announcement-widget-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.6em 0;
+    font-size: 0.95em;
+}
+
+.announcement-widget-content th,
+.announcement-widget-content td {
+    border: 1px solid var(--typo3-component-border-color, #ddd);
+    padding: 0.3em 0.6em;
+    text-align: left;
+}
+
+.announcement-widget-content th {
+    background-color: var(--typo3-component-bg, rgba(0, 0, 0, 0.04));
+    font-weight: 600;
+}
+
+.announcement-widget-content hr {
+    border: none;
+    border-top: 1px solid var(--typo3-component-border-color, #ddd);
+    margin: 1em 0;
+}
+
+.announcement-widget-content a {
+    text-decoration: underline;
+}

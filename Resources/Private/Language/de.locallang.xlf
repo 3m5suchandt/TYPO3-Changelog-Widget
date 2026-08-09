@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <xliff version="1.0">
-    <file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2026-07-05T00:00:00Z" product-name="changelog_widget">
+    <file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2026-07-05T00:00:00Z" product-name="announcement_widget">
         <header/>
         <body>
-            <trans-unit id="widget.changelog.title" resname="widget.changelog.title">
-                <source>Changelog</source>
-                <target>Changelog</target>
+            <trans-unit id="widget.announcement.title" resname="widget.announcement.title">
+                <source>Announcements</source>
+                <target>Ankündigungen</target>
             </trans-unit>
-            <trans-unit id="widget.changelog.description" resname="widget.changelog.description">
-                <source>Shows the latest changelog entries from a configurable Markdown file.</source>
-                <target>Zeigt die letzten Changelog-Einträge aus einer konfigurierbaren Markdown-Datei.</target>
+            <trans-unit id="widget.announcement.description" resname="widget.announcement.description">
+                <source>Shows announcements from a configurable Markdown file.</source>
+                <target>Zeigt Ankündigungen aus einer konfigurierbaren Markdown-Datei.</target>
             </trans-unit>
-            <trans-unit id="widget.changelog.error.title" resname="widget.changelog.error.title">
-                <source>Changelog could not be loaded</source>
-                <target>Changelog konnte nicht geladen werden</target>
+            <trans-unit id="widget.announcement.error.title" resname="widget.announcement.error.title">
+                <source>Announcements could not be loaded</source>
+                <target>Ankündigungen konnten nicht geladen werden</target>
             </trans-unit>
         </body>
     </file>

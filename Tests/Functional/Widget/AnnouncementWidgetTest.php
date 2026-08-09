@@ -2,43 +2,43 @@
 
 declare(strict_types=1);
 
-namespace Dmf\ChangelogWidget\Tests\Functional\Widget;
+namespace Dmf\AnnouncementWidget\Tests\Functional\Widget;
 
-use Dmf\ChangelogWidget\Widget\ChangelogWidget;
+use Dmf\AnnouncementWidget\Widget\AnnouncementWidget;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Core\SystemEnvironmentBuilder;
 use TYPO3\CMS\Core\Http\NormalizedParams;
 use TYPO3\CMS\Core\Http\ServerRequest;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
-final class ChangelogWidgetTest extends FunctionalTestCase
+final class AnnouncementWidgetTest extends FunctionalTestCase
 {
     protected array $coreExtensionsToLoad = ['dashboard'];
 
-    protected array $testExtensionsToLoad = ['changelog_widget'];
+    protected array $testExtensionsToLoad = ['announcement_widget'];
 
     #[Test]
     public function rendersConfiguredMarkdownFileAsHtml(): void
     {
-        $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['changelog_widget']['changelogFilePath'] =
-            'EXT:changelog_widget/Tests/Functional/Widget/Fixtures/changelog-fixture.md';
+        $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['announcement_widget']['announcementFilePath'] =
+            'EXT:announcement_widget/Tests/Functional/Widget/Fixtures/announcement-fixture.md';
 
-        $widget = $this->get(ChangelogWidget::class);
+        $widget = $this->get(AnnouncementWidget::class);
         $widget->setRequest($this->createBackendRequest());
 
         $content = $widget->renderWidgetContent();
 
-        self::assertStringContainsString('<h1>Fixture Changelog</h1>', $content);
+        self::assertStringContainsString('<h1>Fixture Announcement</h1>', $content);
         self::assertStringContainsString('type="checkbox"', $content);
     }
 
     #[Test]
     public function rendersErrorInfoboxWhenConfiguredFileIsMissing(): void
     {
-        $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['changelog_widget']['changelogFilePath'] =
-            'EXT:changelog_widget/Resources/Private/Changelog/does-not-exist.md';
+        $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['announcement_widget']['announcementFilePath'] =
+            'EXT:announcement_widget/Resources/Private/Announcement/does-not-exist.md';
 
-        $widget = $this->get(ChangelogWidget::class);
+        $widget = $this->get(AnnouncementWidget::class);
         $widget->setRequest($this->createBackendRequest());
 
         $content = $widget->renderWidgetContent();

@@ -1,34 +1,40 @@
 {
-    "name": "dmf/changelog-widget",
+    "name": "dmf/announcement-widget",
     "type": "typo3-cms-extension",
-    "description": "TYPO3 Dashboard widget that renders a changelog from a configurable Markdown file.",
+    "description": "TYPO3 Dashboard widget that renders a configurable Markdown file as an announcement board.",
     "license": "GPL-2.0-or-later",
     "require": {
-        "php": ">=8.1",
+        "php": "^8.2",
         "typo3/cms-core": "^13.4 || ^14.0",
         "typo3/cms-backend": "^13.4 || ^14.0",
         "typo3/cms-dashboard": "^13.4 || ^14.0",
         "league/commonmark": "^2.4"
     },
     "require-dev": {
-        "typo3/testing-framework": "^8.0 || ^9.0",
+        "typo3/testing-framework": "^9.6",
         "typo3/coding-standards": "^0.8",
         "phpstan/phpstan": "^1.12 || ^2.0",
-        "phpstan/extension-installer": "^1.4"
+        "phpstan/extension-installer": "^1.4",
+        "phpunit/phpunit": "^11.2.5 || ^12.1.2 || ^13.0.2"
     },
     "autoload": {
         "psr-4": {
-            "Dmf\\ChangelogWidget\\": "Classes/"
+            "Dmf\\AnnouncementWidget\\": "Classes/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Dmf\\ChangelogWidget\\Tests\\": "Tests/"
+            "Dmf\\AnnouncementWidget\\Tests\\": "Tests/"
         }
     },
     "extra": {
         "typo3/cms": {
-            "extension-key": "changelog_widget"
+            "extension-key": "announcement_widget",
+            "web-dir": ".Build/web",
+            "version": "1.0.0",
+            "Package": {
+                "providesPackages": {}
+            }
         }
     },
     "config": {
@@ -42,10 +48,11 @@
         "bin-dir": ".Build/bin"
     },
     "scripts": {
-        "ci:cgl": ".Build/bin/php-cs-fixer fix --config Build/.php-cs-fixer.dist.php --diff --verbose",
+        "ci:cgl": ".Build/bin/php-cs-fixer fix --config Build/.php-cs-fixer.dist.php --diff --dry-run --verbose",
+        "fix:cgl": ".Build/bin/php-cs-fixer fix --config Build/.php-cs-fixer.dist.php --diff --verbose",
         "ci:stan": ".Build/bin/phpstan analyse --configuration Build/phpstan.neon",
-        "ci:tests:unit": ".Build/bin/phpunit --configuration Build/phpunit.unit.xml",
-        "ci:tests:functional": ".Build/bin/phpunit --configuration Build/phpunit.functional.xml",
+        "ci:tests:unit": ".Build/bin/phpunit --configuration Build/phpunit/UnitTests.xml",
+        "ci:tests:functional": ".Build/bin/phpunit --configuration Build/phpunit/FunctionalTests.xml",
         "ci": [
             "@ci:cgl",
             "@ci:stan",

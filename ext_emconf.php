@@ -1,8 +1,8 @@
 <?php
 
 $EM_CONF[$_EXTKEY] = [
-    'title' => 'Changelog Widget',
-    'description' => 'TYPO3 Dashboard widget that renders a changelog from a configurable Markdown file.',
+    'title' => 'Announcement Widget',
+    'description' => 'TYPO3 Dashboard widget that renders a configurable Markdown file as an announcement board.',
     'category' => 'be',
     'author' => '',
     'author_email' => '',

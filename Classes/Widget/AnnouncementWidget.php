@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Dmf\ChangelogWidget\Widget;
+namespace Dmf\AnnouncementWidget\Widget;
 
-use Dmf\ChangelogWidget\Service\ChangelogProvider;
-use Dmf\ChangelogWidget\Service\MarkdownRenderer;
+use Dmf\AnnouncementWidget\Service\AnnouncementProvider;
+use Dmf\AnnouncementWidget\Service\MarkdownRenderer;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\View\BackendViewFactory;
 use TYPO3\CMS\Dashboard\Widgets\AdditionalCssInterface;
@@ -14,17 +14,17 @@ use TYPO3\CMS\Dashboard\Widgets\WidgetConfigurationInterface;
 use TYPO3\CMS\Dashboard\Widgets\WidgetInterface;
 
 /**
- * Dashboard widget that renders the latest changelog entries from a
- * configurable Markdown file (see EXT:changelog_widget extension configuration).
+ * Dashboard widget that renders the content of a configurable Markdown file
+ * (see EXT:announcement_widget extension configuration) as an announcement board.
  */
-final class ChangelogWidget implements WidgetInterface, RequestAwareWidgetInterface, AdditionalCssInterface
+final class AnnouncementWidget implements WidgetInterface, RequestAwareWidgetInterface, AdditionalCssInterface
 {
     private ServerRequestInterface $request;
 
     public function __construct(
         private readonly WidgetConfigurationInterface $configuration,
         private readonly BackendViewFactory $backendViewFactory,
-        private readonly ChangelogProvider $changelogProvider,
+        private readonly AnnouncementProvider $announcementProvider,
         private readonly MarkdownRenderer $markdownRenderer,
         private readonly array $options = [],
     ) {}
@@ -36,15 +36,10 @@ final class ChangelogWidget implements WidgetInterface, RequestAwareWidgetInterf
 
     public function renderWidgetContent(): string
     {
-        // Explicit package names (composer names, not extension keys) are needed here:
-        // passing any package names skips the factory's route-based auto-detection, so
-        // 'typo3/cms-dashboard' must be listed explicitly to keep resolving the default
-        // "Widget/Widget" layout (which lives in EXT:dashboard, not EXT:backend), in
-        // addition to 'dmf/changelog-widget' for this extension's own template.
-        $view = $this->backendViewFactory->create($this->request, ['typo3/cms-dashboard', 'dmf/changelog-widget']);
+        $view = $this->backendViewFactory->create($this->request, ['typo3/cms-dashboard', 'dmf/announcement-widget']);
 
         try {
-            $markdown = $this->changelogProvider->getMarkdown();
+            $markdown = $this->announcementProvider->getMarkdown();
             $view->assignMultiple([
                 'content' => $this->markdownRenderer->render($markdown),
                 'options' => $this->options,
@@ -58,7 +53,7 @@ final class ChangelogWidget implements WidgetInterface, RequestAwareWidgetInterf
             ]);
         }
 
-        return $view->render('Widget/ChangelogWidget');
+        return $view->render('Widget/AnnouncementWidget');
     }
 
     public function getOptions(): array
@@ -69,7 +64,7 @@ final class ChangelogWidget implements WidgetInterface, RequestAwareWidgetInterf
     public function getCssFiles(): array
     {
         return [
-            'EXT:changelog_widget/Resources/Public/Css/changelog-widget.css',
+            'EXT:announcement_widget/Resources/Public/Css/announcement-widget.css',
         ];
     }
 }

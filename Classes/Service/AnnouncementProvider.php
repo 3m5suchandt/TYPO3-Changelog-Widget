@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Dmf\ChangelogWidget\Service;
+namespace Dmf\AnnouncementWidget\Service;
 
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use TYPO3\CMS\Core\Configuration\Exception\ExtensionConfigurationExtensionNotConfiguredException;
@@ -10,11 +10,11 @@ use TYPO3\CMS\Core\Configuration\Exception\ExtensionConfigurationPathDoesNotExis
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
- * Reads the configured changelog Markdown file and provides its raw content.
+ * Reads the configured announcement Markdown file and provides its raw content.
  */
-final class ChangelogProvider
+final class AnnouncementProvider
 {
-    private const EXTENSION_KEY = 'changelog_widget';
+    private const EXTENSION_KEY = 'announcement_widget';
 
     public function __construct(
         private readonly ExtensionConfiguration $extensionConfiguration,
@@ -29,8 +29,8 @@ final class ChangelogProvider
 
         if ($configuredPath === '') {
             throw new \RuntimeException(
-                'No changelog file path has been configured for EXT:changelog_widget. '
-                . 'Please set "changelogFilePath" in the extension configuration.',
+                'No announcement file path has been configured for EXT:announcement_widget. '
+                . 'Please set "announcementFilePath" in the extension configuration.',
                 1751000001
             );
         }
@@ -40,7 +40,7 @@ final class ChangelogProvider
         if ($absoluteFilePath === '' || !is_file($absoluteFilePath) || !is_readable($absoluteFilePath)) {
             throw new \RuntimeException(
                 sprintf(
-                    'The configured changelog file "%s" could not be found or is not readable.',
+                    'The configured announcement file "%s" could not be found or is not readable.',
                     $configuredPath
                 ),
                 1751000002
@@ -51,7 +51,7 @@ final class ChangelogProvider
 
         if ($content === false) {
             throw new \RuntimeException(
-                sprintf('The configured changelog file "%s" could not be read.', $configuredPath),
+                sprintf('The configured announcement file "%s" could not be read.', $configuredPath),
                 1751000003
             );
         }
@@ -62,7 +62,7 @@ final class ChangelogProvider
     private function getConfiguredFilePath(): string
     {
         try {
-            $path = $this->extensionConfiguration->get(self::EXTENSION_KEY, 'changelogFilePath');
+            $path = $this->extensionConfiguration->get(self::EXTENSION_KEY, 'announcementFilePath');
         } catch (
             ExtensionConfigurationExtensionNotConfiguredException
             | ExtensionConfigurationPathDoesNotExistException
